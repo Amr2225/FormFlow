@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@/generated/prisma": ["./lib/generated/prisma/client"]
+      "@/generated/prisma": ["./lib/generated/prisma/index"]
     }
   },
   "include": [

@@ -16,7 +16,7 @@ model Form {
   published   Boolean @default(false)
   name        String
   description String? @default("")
-  content     Json    @db.JsonB
+  content     Json?   @default("[]")
   visits      Int     @default(0)
   submissions Int     @default(0)
   shareUrl    String  @default(uuid())
@@ -26,6 +26,8 @@ model Form {
 
   formSubmissions FromSubmission[]
 
+  @@unique([userId, name])
+  @@index([userId, name])
   @@map("form")
 }
 
