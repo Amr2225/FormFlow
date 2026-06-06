@@ -19,8 +19,10 @@ import { toast } from "sonner";
 import { formSchema, type FormSchemaType } from "@/schemas/form";
 import { createForm } from "@/actions/form";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const CreateFormButton = () => {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
 
   const form = useForm<FormSchemaType>({
@@ -38,6 +40,7 @@ const CreateFormButton = () => {
         description: `Form created successfully with ID: ${formId}`, //TODO: Remove this
       });
       setOpen(false);
+      router.push(`/builder/${formId}`);
     } catch (error) {
       toast.error("Error creating form", {
         description: error instanceof Error ? error.message : "Internal server error",
