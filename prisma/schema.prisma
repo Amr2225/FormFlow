@@ -1,0 +1,42 @@
+// Define database connection via the `DATABASE_URL` env var
+datasource db {
+  provider = "postgresql"
+}
+
+// Define custom output path for generated Prisma Client
+generator client {
+  provider = "prisma-client-js"
+  output   = "../lib/generated/prisma"
+}
+
+// Example data model
+model Form {
+  id          String  @id @default(uuid())
+  userId      String
+  published   Boolean @default(false)
+  name        String
+  description String? @default("")
+  content     Json    @db.JsonB
+  visits      Int     @default(0)
+  submissions Int     @default(0)
+  shareUrl    String  @default(uuid())
+
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  formSubmissions FromSubmission[]
+
+  @@map("form")
+}
+
+model FromSubmission {
+  id      String @id @default(uuid())
+  formId  String
+  form    Form   @relation(fields: [formId], references: [id])
+  content Json   @db.JsonB
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("form_submission")
+}

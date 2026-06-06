@@ -1,0 +1,7 @@
+procs:
+  web:
+    cmd: ["npm.cmd", "run", "dev"]
+    stop: "hard-kill"
+  prisma:
+    cmd: ["npm.cmd", "run", "studio"]
+    stop: "hard-kill"
