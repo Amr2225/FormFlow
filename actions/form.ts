@@ -58,3 +58,10 @@ export async function createForm(data: FormSchemaType) {
 
     return form.id
 }
+
+export async function getForms() {
+    const user = await currentUser()
+    if (!user) throw new UserNotFoundErorr()
+
+    return await prisma.form.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } })
+}
